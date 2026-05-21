@@ -436,3 +436,66 @@ class TestEdgeCases:
         nested = tmp_path / "deeply" / "nested" / "dir"
         filepath = save_markdown_report(_make_scan(), output_path=nested)
         assert filepath.exists()
+
+
+# ---------------------------------------------------------------------------
+# Regression: finding-details rendering must not be double-escaped
+# ---------------------------------------------------------------------------
+
+
+class TestFindingDetailsRendering:
+    """Regression tests for the HTML report's per-finding details block.
+
+    The HTML template enables Jinja autoescape, but the ``render_details``
+    global emits its own structural HTML (tables, lists, etc). Without a
+    Markup wrapper at the registration site the structural tags get escaped
+    into literal ``&lt;table&gt;`` text and the report becomes unreadable.
+    Untrusted finding values, conversely, must remain single-escaped.
+    """
+
+    def _scan_with_details(self) -> ScanResult:
+        finding = Finding(
+            check_id="details-1",
+            title="Open security group",
+            description="Pretend angle brackets like <world> belong to user data.",
+            severity=Severity.HIGH,
+            status=ComplianceStatus.FAIL,
+            domain=CheckDomain.NETWORKING,
+            resource_type="AWS::EC2::SecurityGroup",
+            resource_id="sg-abc",
+            region="us-east-1",
+            account_id="123456789012",
+            cloud_provider=CloudProvider.AWS,
+            soc2_controls=["CC6.6"],
+            details={
+                "sg_name": "launch-wizard-6",
+                "dangerous_ports_open": ["SSH", "RDP"],
+                "unrestricted_rules": [
+                    {"protocol": "tcp", "from_port": 22, "to_port": 22, "cidr": "0.0.0.0/0"},
+                ],
+                "user_supplied_html": "<script>alert(1)</script>",
+            },
+        )
+        scan = ScanResult(
+            account_id="123456789012",
+            region="us-east-1",
+            cloud_provider=CloudProvider.AWS,
+            domains_scanned=[CheckDomain.NETWORKING],
+            findings=[finding],
+        )
+        scan.complete()
+        return scan
+
+    def test_structural_html_is_not_double_escaped(self):
+        report = generate_html_report(self._scan_with_details())
+        assert "<div class='finding-details'>" in report
+        assert "&lt;div class=&#39;finding-details&#39;&gt;" not in report
+        assert "&lt;table&gt;" not in report
+
+    def test_untrusted_finding_values_remain_escaped(self):
+        report = generate_html_report(self._scan_with_details())
+        # The hostile-looking value inside details must be escaped exactly once.
+        assert "&lt;script&gt;alert(1)&lt;/script&gt;" in report
+        assert "<script>alert(1)</script>" not in report
+        # And we should never produce a double-escaped variant either.
+        assert "&amp;lt;script&amp;gt;" not in report

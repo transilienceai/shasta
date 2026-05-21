@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from jinja2 import BaseLoader, Environment
+from markupsafe import Markup
 
 from shasta.compliance.mapper import get_control_summary
 from shasta.compliance.scorer import calculate_score
@@ -68,7 +69,15 @@ _FRAMEWORK_KEYS = frozenset(
 
 
 def _render_details_html(details: dict) -> str:
-    """Render a Finding.details dict as an HTML snippet with tables/lists."""
+    """Render a Finding.details dict as an HTML snippet with tables/lists.
+
+    Returns plain ``str`` so callers that build HTML by string concatenation
+    (``shasta.reports.multi_framework_html``) are unaffected. The Jinja caller
+    in this module wraps the result in :class:`markupsafe.Markup` at the
+    registration site so autoescape does not double-escape the structural HTML
+    we deliberately emit. Untrusted finding values are escaped inline via
+    ``html_mod.escape`` before being placed into the snippet.
+    """
     if not details:
         return ""
     # Filter out framework mapping keys
@@ -503,7 +512,10 @@ def _make_jinja_env() -> Environment:
         "info": "ℹ️",
     }.get(s, "")
     env.filters["truncate"] = lambda s, length=60: s[:length] + "..." if len(s) > length else s
-    env.globals["render_details"] = _render_details_html
+    # Wrap the HTML snippet in Markup so Jinja's autoescape (enabled for the HTML
+    # report) does not double-escape the structural tags we deliberately emit.
+    # Untrusted finding values are already escaped inside _render_details_html.
+    env.globals["render_details"] = lambda details: Markup(_render_details_html(details))
     return env
 
 
