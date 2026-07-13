@@ -1,0 +1,311 @@
+:root,
+[data-theme="light"] {
+  --app-bg: #FAF9FF;
+  --surface: #FFFFFF;
+  --surface-2: #F3F0FA;
+  --surface-blur: 0px;
+  --fg: #1F1240;
+  --fg-muted: #6B6388;
+  --fg-subtle: #8076A0;
+  --border: #E7E2F2;
+  --border-strong: #D9D2EC;
+  --accent: #7B5BFF;
+  --accent-hover: #6C49F5;
+  --on-accent: #FFFFFF;
+  --nav-bg: #1F1240;
+  --nav-fg: #EDEAF5;
+  --nav-fg-muted: #978CB8;
+  --nav-border: #2E2350;
+  --topbar-bg: #FFFFFF;
+  --sev-critical: #dc2626;
+  --sev-high: #f97316;
+  --sev-medium: #eab308;
+  --sev-low: #64748b;
+  --pos: #16a34a;
+  --neg: #dc2626;
+  --warning-fg: #7A4020;
+  --chart-1: #7B5BFF;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #4A90C4;
+  --chart-grid: #EEE7FA;
+
+  /* Neutral ramp (backs Tailwind slate) */
+  --n-50: #FAF9FF;
+  --n-100: #F3F0FA;
+  --n-200: #E7E2F2;
+  --n-300: #D3CCE6;
+  --n-400: #A89FBD;
+  --n-500: #8076A0;
+  --n-600: #6B6388;
+  --n-700: #4A4463;
+  --n-800: #332E47;
+  --n-900: #1F1240;
+  --n-950: #160B30;
+
+  /* Stone ramp (backs Tailwind stone) */
+  --s-50: #FAFAF9;
+  --s-100: #F5F5F4;
+  --s-200: #E7E5E4;
+  --s-300: #D6D3D1;
+  --s-400: #A8A29E;
+  --s-500: #78716C;
+  --s-600: #57534E;
+  --s-700: #44403C;
+  --s-800: #292524;
+  --s-900: #1C1917;
+  --s-950: #0C0A09;
+
+  /* Accent ramp (backs Tailwind blue) */
+  --b-50: #F1ECFF;
+  --b-100: #E6DDFF;
+  --b-200: #CFC0FF;
+  --b-300: #B29CFF;
+  --b-400: #9579FF;
+  --b-500: #7B5BFF;
+  --b-600: #6C49F5;
+  --b-700: #5B3FD6;
+  --b-800: #4A33AD;
+  --b-900: #3A2885;
+  --b-950: #251A57;
+
+  /* Semantic color ramps — exact Tailwind defaults (light) */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-200: #fde68a;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+  --amber-900: #78350f;
+
+  --yellow-50: #fefce8;
+  --yellow-100: #fef9c3;
+  --yellow-200: #fef08a;
+  --yellow-300: #fde047;
+  --yellow-400: #facc15;
+  --yellow-500: #eab308;
+  --yellow-600: #ca8a04;
+  --yellow-700: #a16207;
+  --yellow-800: #854d0e;
+  --yellow-900: #713f12;
+
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd5;
+  --orange-200: #fed7aa;
+  --orange-300: #fdba74;
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+  --orange-600: #ea580c;
+  --orange-700: #c2410c;
+  --orange-800: #9a3412;
+  --orange-900: #7c2d12;
+
+  --emerald-50: #ecfdf5;
+  --emerald-100: #d1fae5;
+  --emerald-200: #a7f3d0;
+  --emerald-300: #6ee7b7;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+  --emerald-800: #065f46;
+  --emerald-900: #064e3b;
+
+  --lime-50: #f7fee7;
+  --lime-100: #ecfccb;
+  --lime-200: #d9f99d;
+  --lime-300: #bef264;
+  --lime-400: #a3e635;
+  --lime-500: #84cc16;
+  --lime-600: #65a30d;
+  --lime-700: #4d7c0f;
+  --lime-800: #3f6212;
+  --lime-900: #365314;
+}
+
+[data-theme="dark"] {
+  --app-bg: linear-gradient(135deg, #08060E 0%, #1A0F2E 52%, #2C0F22 100%);
+  --surface: rgba(26, 21, 40, 0.66);
+  --surface-2: rgba(40, 32, 60, 0.70);
+  --surface-blur: 8px;
+  --fg: #ECE8F7;
+  --fg-muted: #A79FC2;
+  --fg-subtle: #8E86AC;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #8B6DFF;
+  --accent-hover: #9D82FF;
+  --on-accent: #0C0A14;
+  --nav-bg: #120E1E;
+  --nav-fg: #ECE8F7;
+  --nav-fg-muted: #A79FC2;
+  --nav-border: #29223D;
+  --topbar-bg: #14101F;
+  --sev-critical: #f87171;
+  --sev-high: #fb923c;
+  --sev-medium: #facc15;
+  --sev-low: #94a3b8;
+  --pos: #34d399;
+  --neg: #f87171;
+  --warning-fg: #FBA94C;
+  --chart-1: #8B6DFF;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #60a5fa;
+  --chart-grid: rgba(255, 255, 255, 0.06);
+
+  /* Neutral ramp (backs Tailwind slate) */
+  --n-50: #14101E;
+  --n-100: #1B1629;
+  --n-200: #29223D;
+  --n-300: #3A3352;
+  --n-400: #6E6690;
+  --n-500: #8E86AC;
+  --n-600: #A79FC2;
+  --n-700: #C7BFDE;
+  --n-800: #DED8EE;
+  --n-900: #ECE8F7;
+  --n-950: #F4F1FB;
+
+  /* Stone ramp (backs Tailwind stone) */
+  --s-50: #14101E;
+  --s-100: #1B1629;
+  --s-200: #29223D;
+  --s-300: #3A3352;
+  --s-400: #6E6690;
+  --s-500: #8E86AC;
+  --s-600: #A79FC2;
+  --s-700: #C7BFDE;
+  --s-800: #DED8EE;
+  --s-900: #ECE8F7;
+  --s-950: #F4F1FB;
+
+  /* Accent ramp (backs Tailwind blue) */
+  --b-50: #211934;
+  --b-100: #292048;
+  --b-200: #392C6B;
+  --b-300: #4E3C99;
+  --b-400: #6A50D6;
+  --b-500: #8B6DFF;
+  --b-600: #7C5BFF;
+  --b-700: #6D50E8;
+  --b-800: #5B41C4;
+  --b-900: #4A34A0;
+  --b-950: #33246E;
+
+  /* Semantic color ramps — dark color-mix formula (hue-tinted dark backgrounds) */
+  --red-50:  color-mix(in srgb, #ef4444 12%, #15111F);
+  --red-100: color-mix(in srgb, #ef4444 18%, #15111F);
+  --red-200: color-mix(in srgb, #ef4444 28%, #15111F);
+  --red-300: color-mix(in srgb, #ef4444 44%, #201A2E);
+  --red-400: color-mix(in srgb, #ef4444 70%, #201A2E);
+  --red-500: #ef4444;
+  --red-600: color-mix(in srgb, #ef4444 82%, white);
+  --red-700: color-mix(in srgb, #ef4444 66%, white);
+  --red-800: color-mix(in srgb, #ef4444 52%, white);
+  --red-900: color-mix(in srgb, #ef4444 42%, white);
+
+  --green-50:  color-mix(in srgb, #22c55e 12%, #15111F);
+  --green-100: color-mix(in srgb, #22c55e 18%, #15111F);
+  --green-200: color-mix(in srgb, #22c55e 28%, #15111F);
+  --green-300: color-mix(in srgb, #22c55e 44%, #201A2E);
+  --green-400: color-mix(in srgb, #22c55e 70%, #201A2E);
+  --green-500: #22c55e;
+  --green-600: color-mix(in srgb, #22c55e 82%, white);
+  --green-700: color-mix(in srgb, #22c55e 66%, white);
+  --green-800: color-mix(in srgb, #22c55e 52%, white);
+  --green-900: color-mix(in srgb, #22c55e 42%, white);
+
+  --amber-50:  color-mix(in srgb, #f59e0b 12%, #15111F);
+  --amber-100: color-mix(in srgb, #f59e0b 18%, #15111F);
+  --amber-200: color-mix(in srgb, #f59e0b 28%, #15111F);
+  --amber-300: color-mix(in srgb, #f59e0b 44%, #201A2E);
+  --amber-400: color-mix(in srgb, #f59e0b 70%, #201A2E);
+  --amber-500: #f59e0b;
+  --amber-600: color-mix(in srgb, #f59e0b 82%, white);
+  --amber-700: color-mix(in srgb, #f59e0b 66%, white);
+  --amber-800: color-mix(in srgb, #f59e0b 52%, white);
+  --amber-900: color-mix(in srgb, #f59e0b 42%, white);
+
+  --yellow-50:  color-mix(in srgb, #eab308 12%, #15111F);
+  --yellow-100: color-mix(in srgb, #eab308 18%, #15111F);
+  --yellow-200: color-mix(in srgb, #eab308 28%, #15111F);
+  --yellow-300: color-mix(in srgb, #eab308 44%, #201A2E);
+  --yellow-400: color-mix(in srgb, #eab308 70%, #201A2E);
+  --yellow-500: #eab308;
+  --yellow-600: color-mix(in srgb, #eab308 82%, white);
+  --yellow-700: color-mix(in srgb, #eab308 66%, white);
+  --yellow-800: color-mix(in srgb, #eab308 52%, white);
+  --yellow-900: color-mix(in srgb, #eab308 42%, white);
+
+  --orange-50:  color-mix(in srgb, #f97316 12%, #15111F);
+  --orange-100: color-mix(in srgb, #f97316 18%, #15111F);
+  --orange-200: color-mix(in srgb, #f97316 28%, #15111F);
+  --orange-300: color-mix(in srgb, #f97316 44%, #201A2E);
+  --orange-400: color-mix(in srgb, #f97316 70%, #201A2E);
+  --orange-500: #f97316;
+  --orange-600: color-mix(in srgb, #f97316 82%, white);
+  --orange-700: color-mix(in srgb, #f97316 66%, white);
+  --orange-800: color-mix(in srgb, #f97316 52%, white);
+  --orange-900: color-mix(in srgb, #f97316 42%, white);
+
+  --emerald-50:  color-mix(in srgb, #10b981 12%, #15111F);
+  --emerald-100: color-mix(in srgb, #10b981 18%, #15111F);
+  --emerald-200: color-mix(in srgb, #10b981 28%, #15111F);
+  --emerald-300: color-mix(in srgb, #10b981 44%, #201A2E);
+  --emerald-400: color-mix(in srgb, #10b981 70%, #201A2E);
+  --emerald-500: #10b981;
+  --emerald-600: color-mix(in srgb, #10b981 82%, white);
+  --emerald-700: color-mix(in srgb, #10b981 66%, white);
+  --emerald-800: color-mix(in srgb, #10b981 52%, white);
+  --emerald-900: color-mix(in srgb, #10b981 42%, white);
+
+  --lime-50:  color-mix(in srgb, #84cc16 12%, #15111F);
+  --lime-100: color-mix(in srgb, #84cc16 18%, #15111F);
+  --lime-200: color-mix(in srgb, #84cc16 28%, #15111F);
+  --lime-300: color-mix(in srgb, #84cc16 44%, #201A2E);
+  --lime-400: color-mix(in srgb, #84cc16 70%, #201A2E);
+  --lime-500: #84cc16;
+  --lime-600: color-mix(in srgb, #84cc16 82%, white);
+  --lime-700: color-mix(in srgb, #84cc16 66%, white);
+  --lime-800: color-mix(in srgb, #84cc16 52%, white);
+  --lime-900: color-mix(in srgb, #84cc16 42%, white);
+}
+
+/* App background (gradient cannot be a Tailwind bg-color token) */
+.app-bg {
+  background: var(--app-bg);
+  background-attachment: fixed;
+}
+
+/* Glass card: solid in light (blur 0), translucent+blur in dark */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(var(--surface-blur));
+}

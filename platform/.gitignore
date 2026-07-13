@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+cdk.out/
+*.d.ts
+*.js.map
+*.tsbuildinfo
+.env
+
+# Python bytecode (Lambda asset dirs)
+**/__pycache__/
+*.pyc

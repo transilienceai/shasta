@@ -1,0 +1,497 @@
+{
+  "frameworks": {
+    "nist_ai_rmf": {
+      "name": "NIST AI RMF",
+      "source": "NIST AI 100-1 (2023)",
+      "family": "ai",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "version": "1.0",
+      "canonical_format": "FUNCTION SUBCATEGORY (space separator, e.g., GOVERN 6.1)",
+      "rewrite_rules": [
+        {"from": "GOVERN-1", "to": ["GOVERN 1.1", "GOVERN 1.2", "GOVERN 1.3", "GOVERN 1.4", "GOVERN 1.5", "GOVERN 1.6", "GOVERN 1.7"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — GOVERN 1 contains subcategories 1.1–1.7"},
+        {"from": "GOVERN-2", "to": ["GOVERN 2.1", "GOVERN 2.2", "GOVERN 2.3"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — GOVERN 2 contains subcategories 2.1–2.3"},
+        {"from": "GOVERN-3", "to": ["GOVERN 3.1", "GOVERN 3.2"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — GOVERN 3 contains subcategories 3.1–3.2"},
+        {"from": "GOVERN-4", "to": ["GOVERN 4.1", "GOVERN 4.2", "GOVERN 4.3"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — GOVERN 4 contains subcategories 4.1–4.3"},
+        {"from": "GOVERN-5", "to": ["GOVERN 5.1", "GOVERN 5.2"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — GOVERN 5 contains subcategories 5.1–5.2"},
+        {"from": "GOVERN-6", "to": ["GOVERN 6.1", "GOVERN 6.2"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — GOVERN 6 contains subcategories 6.1–6.2"},
+        {"from": "MAP-1", "to": ["MAP 1.1", "MAP 1.2", "MAP 1.3", "MAP 1.4", "MAP 1.5", "MAP 1.6"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MAP 1 contains subcategories 1.1–1.6"},
+        {"from": "MAP-2", "to": ["MAP 2.1", "MAP 2.2", "MAP 2.3"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MAP 2 contains subcategories 2.1–2.3"},
+        {"from": "MAP-3", "to": ["MAP 3.1", "MAP 3.2", "MAP 3.3", "MAP 3.4", "MAP 3.5"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MAP 3 contains subcategories 3.1–3.5"},
+        {"from": "MAP-4", "to": ["MAP 4.1", "MAP 4.2"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MAP 4 contains subcategories 4.1–4.2"},
+        {"from": "MAP-5", "to": ["MAP 5.1", "MAP 5.2"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MAP 5 contains subcategories 5.1–5.2"},
+        {"from": "MEASURE-1", "to": ["MEASURE 1.1", "MEASURE 1.2", "MEASURE 1.3"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MEASURE 1 contains subcategories 1.1–1.3"},
+        {"from": "MEASURE-2", "to": ["MEASURE 2.1", "MEASURE 2.2", "MEASURE 2.3", "MEASURE 2.4", "MEASURE 2.5", "MEASURE 2.6", "MEASURE 2.7", "MEASURE 2.8", "MEASURE 2.9", "MEASURE 2.10", "MEASURE 2.11", "MEASURE 2.12", "MEASURE 2.13"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MEASURE 2 contains subcategories 2.1–2.13"},
+        {"from": "MEASURE-3", "to": ["MEASURE 3.1", "MEASURE 3.2", "MEASURE 3.3"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MEASURE 3 contains subcategories 3.1–3.3"},
+        {"from": "MEASURE-4", "to": ["MEASURE 4.1", "MEASURE 4.2", "MEASURE 4.3"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MEASURE 4 contains subcategories 4.1–4.3"},
+        {"from": "MANAGE-1", "to": ["MANAGE 1.1", "MANAGE 1.2", "MANAGE 1.3", "MANAGE 1.4"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MANAGE 1 contains subcategories 1.1–1.4"},
+        {"from": "MANAGE-2", "to": ["MANAGE 2.1", "MANAGE 2.2", "MANAGE 2.3", "MANAGE 2.4"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MANAGE 2 contains subcategories 2.1–2.4"},
+        {"from": "MANAGE-3", "to": ["MANAGE 3.1", "MANAGE 3.2"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MANAGE 3 contains subcategories 3.1–3.2"},
+        {"from": "MANAGE-4", "to": ["MANAGE 4.1", "MANAGE 4.2", "MANAGE 4.3"], "source": "NIST.AI.100-1.pdf §5 / airc.nist.gov/airmf-resources/airmf/5-sec-core/ — MANAGE 4 contains subcategories 4.1–4.3"}
+      ],
+      "control_descriptions": {
+        "GOVERN 1.1": "Legal and regulatory requirements involving AI are understood, managed, and documented.",
+        "GOVERN 1.2": "The characteristics of trustworthy AI are integrated into organizational policies, processes, procedures, and practices.",
+        "GOVERN 1.3": "Processes, procedures, and practices are in place to determine the needed level of risk management activities based on the organization's risk tolerance.",
+        "GOVERN 1.4": "The risk management process and its outcomes are established through transparent policies, procedures, and other controls based on organizational risk priorities.",
+        "GOVERN 1.5": "Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined.",
+        "GOVERN 1.6": "Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.",
+        "GOVERN 1.7": "Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not create unnecessary risks.",
+        "GOVERN 2.1": "Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and clear to individuals and teams throughout the organization.",
+        "GOVERN 2.2": "The organization's personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with organizational policies, procedures, and agreements.",
+        "GOVERN 2.3": "Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment.",
+        "GOVERN 3.1": "Decision-making related to mapping, measuring, and managing AI risks is informed by a diverse team that reflects a range of demographics, disciplines, experience, and backgrounds.",
+        "GOVERN 3.2": "Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems.",
+        "GOVERN 4.1": "Organizational policies and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize negative impacts.",
+        "GOVERN 4.2": "Organizational teams document the risks and potential impacts of AI technology they design, develop, deploy, evaluate, and use, and notify their teams and leadership when encountering unusual configurations, risks, or impacts.",
+        "GOVERN 4.3": "Organizational practices are in place to enable AI testing, identification of incidents, and information sharing.",
+        "GOVERN 5.1": "Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.",
+        "GOVERN 5.2": "Mechanisms are established to enable the team that developed or deployed AI systems to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation.",
+        "GOVERN 6.1": "Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party's intellectual property or other rights.",
+        "GOVERN 6.2": "Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk.",
+        "MAP 1.1": "Intended purposes, potentially beneficial uses, context-specific laws, norms and expectations, and prospective settings in which the AI system will be deployed are understood and documented.",
+        "MAP 1.2": "Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise and adequate risk management knowledge.",
+        "MAP 1.3": "The organization's mission and relevant goals for AI technology are understood and documented.",
+        "MAP 1.4": "The business value or context of business use has been clearly defined or re-evaluated.",
+        "MAP 1.5": "Organizational risk tolerances are determined and documented.",
+        "MAP 1.6": "System requirements (e.g., scientific knowledge, technological requirements, societal norms and constraints) are elicited from and understood by relevant AI actors, with design decisions addressing socio-technical implications.",
+        "MAP 2.1": "The specific tasks and methods used to implement the AI system tasks are defined.",
+        "MAP 2.2": "Scientific knowledge, public information, or other relevant information about the AI system's knowledge limits and how and whether the system output may be utilized and overseen by humans is documented.",
+        "MAP 2.3": "Scientific integrity and TEVV considerations are identified and documented, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and construct validation.",
+        "MAP 3.1": "Potential benefits of intended AI system functionality and performance are examined and documented.",
+        "MAP 3.2": "Potential costs, including harms, to individuals, communities, organizations, society, and the planet, that result from AI errors or system functionality as intended are examined and documented.",
+        "MAP 3.3": "Targeted application scope is specified and documented based on the system's capability, established context, and AI system categorization.",
+        "MAP 3.4": "Processes for operator and practitioner proficiency with AI system performance and trustworthiness — and relevant technical standards and certifications — are defined, assessed, and documented.",
+        "MAP 3.5": "Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function.",
+        "MAP 4.1": "Approaches for mapping AI technology and legal risks of its components — including the use of third-party data or software — are in place, followed, and documented, as are risks of infringement of a third party's intellectual property or other rights.",
+        "MAP 4.2": "Internal risk controls for components of the AI system including third-party AI technologies are identified and documented.",
+        "MAP 5.1": "Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, and feedback from potentially impacted communities are identified and documented.",
+        "MAP 5.2": "Practices and personnel for supporting regular engagement with relevant AI actors and integrating feedback about positive, negative, and unanticipated impacts are in place and documented.",
+        "MEASURE 1.1": "Approaches and metrics for measurement of AI risks enumerated during the MAP function are selected for ongoing use, including those that are most common or impactful.",
+        "MEASURE 1.2": "Appropriateness of AI metrics and effectiveness of existing controls are regularly assessed and updated, including reports of errors and potential impacts on affected communities.",
+        "MEASURE 1.3": "Internal experts who did not serve as front-line developers for the system and/or independent assessors are involved in regular assessments and updates to performances metrics, human oversight mechanisms, and risk controls.",
+        "MEASURE 2.1": "Test sets, metrics, and details about the tools used during TEVV are documented, including who is responsible, and how the TEVV activities were conducted.",
+        "MEASURE 2.2": "Evaluations involving human subjects meet applicable requirements (including human subject protection) and are representative of the relevant population.",
+        "MEASURE 2.3": "AI system performance or assurance criteria are measured qualitatively or quantitatively and demonstrated for conditions similar to deployment setting(s).",
+        "MEASURE 2.4": "The functionality and behavior of the AI system and its components — as identified in the MAP function — are monitored when in production.",
+        "MEASURE 2.5": "The AI system to be deployed undergoes demonstrable verification of its performance based on previously identified measures, and the results, findings, and artifacts are documented.",
+        "MEASURE 2.6": "The risk or magnitude of harm associated with unexpected or out-of-distribution inputs or non-optimal model behavior is characterized.",
+        "MEASURE 2.7": "AI system security and resilience — as identified in the MAP function — are evaluated and documented.",
+        "MEASURE 2.8": "Risks associated with transparency and account­ability — as identified in the MAP function — are examined and documented.",
+        "MEASURE 2.9": "The AI model is demonstrated to be valid and reliable through recurring evaluations and documentation of performance.",
+        "MEASURE 2.10": "Privacy risk of the AI system — as identified in the MAP function — is examined and documented.",
+        "MEASURE 2.11": "Fairness and bias — as identified in the MAP function — are evaluated for impacts on individuals and/or groups.",
+        "MEASURE 2.12": "Environmental impact and sustainability of AI model training and management activities — as identified in the MAP function — are assessed and documented.",
+        "MEASURE 2.13": "Effectiveness of the employed TEVV metrics and processes in the MEASURE function are evaluated and documented.",
+        "MEASURE 3.1": "Approaches, personnel, and documentation are in place to regularly identify and track existing, unanticipated, and emergent AI risks based on factors such as intended and actual performance in deployed contexts.",
+        "MEASURE 3.2": "Risk tracking approaches are considered for settings where AI risks are difficult to assess using currently available measurement techniques or where metrics are not yet available.",
+        "MEASURE 3.3": "Feedback processes for end users and impacted communities to report problems and appeal system outcomes are established and integrated into AI system evaluation metrics.",
+        "MEASURE 4.1": "Measurement approaches for identifying AI risks are connected to deployment context(s) and informed through consultation with domain experts and other end users.",
+        "MEASURE 4.2": "Measurement results regarding AI system trustworthiness in deployment context(s) and across the AI lifecycle are informed by input from domain experts and relevant AI actors to validate whether the system is performing consistently and as intended.",
+        "MEASURE 4.3": "Measurable performance improvements or declines based on consultations with relevant AI actors including affected communities, and field data about context-relevant risks and trustworthiness characteristics are identified and documented.",
+        "MANAGE 1.1": "A determination is made as to whether the AI system achieves its intended purposes and stated objectives and whether its development or deployment should proceed.",
+        "MANAGE 1.2": "Treatment of documented AI risks is prioritized based on impact, likelihood, and available resources or methods.",
+        "MANAGE 1.3": "Responses to the risks associated with AI systems identified as high-priority through risk assessment and analysis are developed, planned, and documented.",
+        "MANAGE 1.4": "Negative residual risks (defined as the sum of all unmitigated risks) to both downstream acquirers of AI systems and end users are documented.",
+        "MANAGE 2.1": "Resources required to manage AI risks are considered along with viable non-AI alternative systems, approaches, or methods to reduce AI-reliance.",
+        "MANAGE 2.2": "Mechanisms are in place and applied to sustain the value of deployed AI systems.",
+        "MANAGE 2.3": "Procedures are followed to respond to and recover from previously unknown risks when they are identified.",
+        "MANAGE 2.4": "Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use.",
+        "MANAGE 3.1": "AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.",
+        "MANAGE 3.2": "Pre-trained models which are used for development are monitored as part of AI system regular monitoring and maintenance.",
+        "MANAGE 4.1": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+        "MANAGE 4.2": "Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors.",
+        "MANAGE 4.3": "Incidents and errors are communicated to relevant AI actors, including affected communities, and reported problems and impacts are documented."
+      }
+    },
+    "iso_42001": {
+      "name": "ISO/IEC 42001",
+      "source": "ISO/IEC 42001:2023",
+      "family": "ai",
+      "source_url": "https://www.iso.org/standard/81230.html",
+      "version": "2023",
+      "canonical_format": "Clause N or A.N.N (no AI- prefix)",
+      "rewrite_rules": [],
+      "control_descriptions": {
+        "A.6.2.4": "The organization shall ensure that AI systems it develops or uses meet appropriate safety and robustness requirements, including controls that limit outputs to acceptable ranges and prevent generation of harmful content. (ISO/IEC 42001:2023 Annex A, Control A.6.2.4)",
+        "A.8.2":   "The organization shall establish and maintain records for AI system activities to the extent necessary to provide evidence of conformity, support accountability, and enable retrospective analysis of AI system behavior and decisions. (ISO/IEC 42001:2023 Annex A, Control A.8.2)"
+      }
+    },
+    "soc2_ai": {
+      "name": "SOC 2 + AI",
+      "source": "AICPA Description Criteria for AI Systems (2024)",
+      "family": "ai",
+      "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+      "version": "2024-tbd",
+      "canonical_format": "AICPA control identifier per published criteria (see D-1 in CME-v2 spec)",
+      "rewrite_rules": [],
+      "control_descriptions": {}
+    },
+    "eu_ai_act": {
+      "name": "EU AI Act",
+      "source": "Regulation (EU) 2024/1689",
+      "family": "ai",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "version": "2024/1689",
+      "canonical_format": "Article N or Article N(P)",
+      "rewrite_rules": [
+        {"from": "EUAI-9",  "to": ["Article 9"],  "source": "https://artificialintelligenceact.eu/article/9/  — Art. 9 Risk Management System"},
+        {"from": "EUAI-10", "to": ["Article 10"], "source": "https://artificialintelligenceact.eu/article/10/ — Art. 10 Data and Data Governance"},
+        {"from": "EUAI-11", "to": ["Article 11"], "source": "https://artificialintelligenceact.eu/article/11/ — Art. 11 Technical Documentation"},
+        {"from": "EUAI-12", "to": ["Article 12"], "source": "https://artificialintelligenceact.eu/article/12/ — Art. 12 Record-Keeping"},
+        {"from": "EUAI-13", "to": ["Article 13"], "source": "https://artificialintelligenceact.eu/article/13/ — Art. 13 Transparency and Provision of Information to Deployers"},
+        {"from": "EUAI-14", "to": ["Article 14"], "source": "https://artificialintelligenceact.eu/article/14/ — Art. 14 Human Oversight"},
+        {"from": "EUAI-15", "to": ["Article 15"], "source": "https://artificialintelligenceact.eu/article/15/ — Art. 15 Accuracy, Robustness and Cybersecurity"},
+        {"from": "EUAI-52", "to": ["Article 50"], "source": "https://artificialintelligenceact.eu/article/50/ — Shasta used draft numbering 'Art. 52' for what became Art. 50 (Transparency Obligations for Providers and Deployers of Certain AI Systems) in the final OJ text of Regulation 2024/1689. Art. 52 in the final regulation is 'Procedure' for GPAI systemic risk designation — an unrelated provision."}
+      ],
+      "control_descriptions": {
+        "Article 9": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems — a continuous iterative process throughout the entire lifecycle.",
+        "Article 10": "High-risk AI systems shall be developed on the basis of training, validation and testing datasets following appropriate data governance and management practices, ensuring datasets are relevant, sufficiently representative, and to the best extent possible free of errors and complete.",
+        "Article 11": "Providers of high-risk AI systems shall draw up technical documentation before placing the system on the market or putting it into service, containing minimum information set out in Annex IV to demonstrate compliance and enable competent authority oversight.",
+        "Article 12": "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system, to a degree appropriate to the intended purpose, supporting post-market monitoring and traceability of risk situations.",
+        "Article 13": "High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret the system's output and use it appropriately, accompanied by instructions for use.",
+        "Article 14": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which the AI system is in use.",
+        "Article 15": "High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, robustness, and cybersecurity, and perform consistently in those respects throughout their lifecycle.",
+        "Article 26": "Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure use in accordance with instructions, and shall assign human oversight with necessary competence and authority.",
+        "Article 50": "Providers of AI systems intended to interact directly with natural persons shall ensure persons are informed they are interacting with an AI system; providers of AI generating synthetic audio, image, video or text content shall mark outputs as artificially generated or manipulated."
+      }
+    },
+    "nist_ai_600_1": {
+      "name": "NIST AI 600-1",
+      "source": "NIST AI 600-1 (2024)",
+      "family": "ai",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "version": "1.0",
+      "canonical_format": "NIST.AI.600-1:2.N (section-anchored canonical identifier — N is the §2.N subsection in NIST AI 600-1 v1.0)",
+      "rewrite_rules": [
+        {"from": "GAI-1",  "to": ["NIST.AI.600-1:2.2"],                            "source": "NIST AI 600-1 (2024) §2.2 Confabulation — Shasta GAI-1"},
+        {"from": "GAI-2",  "to": ["NIST.AI.600-1:2.4"],                            "source": "NIST AI 600-1 (2024) §2.4 Data Privacy — Shasta GAI-2"},
+        {"from": "GAI-3",  "to": ["NIST.AI.600-1:2.6"],                            "source": "NIST AI 600-1 (2024) §2.6 Harmful Bias and Homogenization — Shasta GAI-3 'Bias Amplification' (partial; paired with GAI-4)"},
+        {"from": "GAI-4",  "to": ["NIST.AI.600-1:2.6"],                            "source": "NIST AI 600-1 (2024) §2.6 Harmful Bias and Homogenization — Shasta GAI-4 'Homogenisation of Outputs' (partial; paired with GAI-3)"},
+        {"from": "GAI-5",  "to": ["NIST.AI.600-1:2.3", "NIST.AI.600-1:2.11"],      "source": "NIST AI 600-1 (2024) §2.3 Dangerous/Violent/Hateful Content + §2.11 Obscene/Degrading/Abusive Content — Shasta GAI-5 (multi-target: NIST splits these into two sections)"},
+        {"from": "GAI-6",  "to": ["NIST.AI.600-1:2.9", "NIST.AI.600-1:2.12"],      "source": "NIST AI 600-1 (2024) §2.9 Information Security + §2.12 Value Chain and Component Integration — Shasta GAI-6 'Data Poisoning' is a Shasta extension; not a NIST §2-level risk; multi-target maps to the two closest NIST anchors"},
+        {"from": "GAI-7",  "to": ["NIST.AI.600-1:2.9"],                            "source": "NIST AI 600-1 (2024) §2.9 Information Security — Shasta GAI-7 'Prompt Injection' is a Shasta extension; NIST 600-1 mentions prompt injection under §2.9 Information Security but does not promote it to a §2-level risk"},
+        {"from": "GAI-8",  "to": ["NIST.AI.600-1:2.8", "NIST.AI.600-1:2.9"],       "source": "NIST AI 600-1 (2024) §2.8 Information Integrity + §2.9 Information Security — Shasta GAI-8 'Information Leakage' (multi-target: NIST 600-1 places this concern in both sections)"},
+        {"from": "GAI-9",  "to": ["NIST.AI.600-1:2.12"],                           "source": "NIST AI 600-1 (2024) §2.12 Value Chain and Component Integration — Shasta GAI-9 'Third-Party / Supply Chain Risk'"},
+        {"from": "GAI-10", "to": ["NIST.AI.600-1:2.9"],                            "source": "NIST AI 600-1 (2024) §2.9 Information Security — Shasta GAI-10 'Model Theft / Extraction' (model-theft subset of NIST §2.9)"},
+        {"from": "GAI-11", "to": ["NIST.AI.600-1:2.7"],                            "source": "NIST AI 600-1 (2024) §2.7 Human-AI Configuration — Shasta GAI-11 'Overreliance / Automation Bias'"},
+        {"from": "GAI-12", "to": ["NIST.AI.600-1:2.5"],                            "source": "NIST AI 600-1 (2024) §2.5 Environmental Impacts — Shasta GAI-12"}
+      ],
+      "control_descriptions": {
+        "NIST.AI.600-1:2.1":  {"name": "CBRN Information or Capabilities", "description": "Eased access to or synthesis of materially nefarious information or design capabilities related to chemical, biological, radiological, or nuclear (CBRN) weapons or other dangerous biological materials. (NIST AI 600-1 v1.0 §2.1) — no Shasta-emitted GAI-N maps here today; coverage lands when a CBRN-specific check is authored as a baseline rule."},
+        "NIST.AI.600-1:2.2":  {"name": "Confabulation", "description": "GenAI produces confidently stated but erroneous or false content (hallucinations/fabrications) that users may mistake for accurate information. (NIST AI 600-1 v1.0 §2.2)"},
+        "NIST.AI.600-1:2.3":  {"name": "Dangerous, Violent, or Hateful Content", "description": "Eased production of and access to violent, inciting, radicalizing, or threatening content as well as recommendations to carry out self-harm or conduct illegal activities. (NIST AI 600-1 v1.0 §2.3)"},
+        "NIST.AI.600-1:2.4":  {"name": "Data Privacy", "description": "Impacts to information privacy including PII leakage, biometric/health data exposure, and unauthorized disclosure of sensitive information through outputs, training-data extraction, or prompt context. (NIST AI 600-1 v1.0 §2.4)"},
+        "NIST.AI.600-1:2.5":  {"name": "Environmental Impacts", "description": "Impacts due to high compute resource utilization in training or operating GAI models, and related outcomes that may adversely impact ecosystems. (NIST AI 600-1 v1.0 §2.5)"},
+        "NIST.AI.600-1:2.6":  {"name": "Harmful Bias and Homogenization", "description": "Amplification and exacerbation of historical, societal, and systemic biases; performance disparities between sub-groups or languages; widespread reliance on a small number of models reducing diversity of perspectives. (NIST AI 600-1 v1.0 §2.6) — Shasta splits this into GAI-3 (Bias Amplification) and GAI-4 (Homogenisation)."},
+        "NIST.AI.600-1:2.7":  {"name": "Human-AI Configuration", "description": "Arrangements of or interactions between humans and GAI systems that can result in algorithmic aversion, automation bias, overreliance, mis-calibrated reliance, or emotional entanglement. (NIST AI 600-1 v1.0 §2.7)"},
+        "NIST.AI.600-1:2.8":  {"name": "Information Integrity", "description": "Lowered barrier to entry for generation and propagation of mis- and disinformation at scale; provenance and tracking challenges for synthetic content. (NIST AI 600-1 v1.0 §2.8)"},
+        "NIST.AI.600-1:2.9":  {"name": "Information Security", "description": "Lowered barriers for offensive cyber capabilities including hacking, malware, phishing, social engineering, and offensive AI; expanded attack surface including prompt injection, jailbreaks, and model-theft via API queries or weight exfiltration. (NIST AI 600-1 v1.0 §2.9)"},
+        "NIST.AI.600-1:2.10": {"name": "Intellectual Property", "description": "Eased production or replication of alleged copyrighted, trademarked, or licensed content without authorization, particularly in cases where the GAI system has been trained on such content. (NIST AI 600-1 v1.0 §2.10) — no Shasta-emitted GAI-N maps here today; coverage lands when an IP-specific check is authored as a baseline rule."},
+        "NIST.AI.600-1:2.11": {"name": "Obscene, Degrading, and/or Abusive Content", "description": "Eased production of and access to obscene, degrading, or abusive content including non-consensual intimate imagery and child sexual abuse material. (NIST AI 600-1 v1.0 §2.11)"},
+        "NIST.AI.600-1:2.12": {"name": "Value Chain and Component Integration", "description": "Non-transparent or untraceable integration of upstream third-party components including data, software libraries, foundation models, or services; improper supplier vetting; opaque downstream impacts. (NIST AI 600-1 v1.0 §2.12)"}
+      }
+    },
+    "owasp_llm_top10": {
+      "name": "OWASP LLM Top 10",
+      "source": "OWASP 2025",
+      "family": "ai",
+      "source_url": "https://genai.owasp.org/llm-top-10/",
+      "version": "2025",
+      "canonical_format": "LLMNN:2025 (year-pinned)",
+      "rewrite_rules": [
+        {"from": "LLM01", "to": ["LLM01:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM01 Prompt Injection retained as 2025 LLM01:2025 Prompt Injection (same position)"},
+        {"from": "LLM02", "to": ["LLM05:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM02 Insecure Output Handling became 2025 LLM05:2025 Improper Output Handling (renumbered)"},
+        {"from": "LLM03", "to": ["LLM04:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM03 Training Data Poisoning became 2025 LLM04:2025 Data and Model Poisoning (renumbered, scope expanded)"},
+        {"from": "LLM04", "to": ["LLM10:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM04 Model Denial of Service absorbed into 2025 LLM10:2025 Unbounded Consumption (merged)"},
+        {"from": "LLM05", "to": ["LLM03:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM05 Supply Chain Vulnerabilities became 2025 LLM03:2025 Supply Chain (renumbered)"},
+        {"from": "LLM06", "to": ["LLM02:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM06 Sensitive Information Disclosure became 2025 LLM02:2025 Sensitive Information Disclosure (renumbered, moved to #2)"},
+        {"from": "LLM07", "to": ["LLM06:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM07 Insecure Plugin Design absorbed into 2025 LLM06:2025 Excessive Agency (plugin/tool design is a subcase of excessive agency in 2025)"},
+        {"from": "LLM08", "to": ["LLM06:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM08 Excessive Agency became 2025 LLM06:2025 Excessive Agency (renumbered)"},
+        {"from": "LLM09", "to": ["LLM09:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM09 Overreliance became 2025 LLM09:2025 Misinformation (renamed; overreliance is the primary mechanism of LLM misinformation)"},
+        {"from": "LLM10", "to": ["LLM10:2025"], "source": "OWASP LLM Top 10 2025 renumbering — 2023 LLM10 Model Theft absorbed into 2025 LLM10:2025 Unbounded Consumption (model extraction via API is explicitly covered under unbounded consumption)"}
+      ],
+      "control_descriptions": {
+        "LLM01:2025": "Prompt Injection occurs when user prompts alter the LLM's behavior or output in unintended ways. Direct injections overwrite system prompts; indirect injections manipulate inputs from external sources such as websites or documents.",
+        "LLM02:2025": "Sensitive information can affect both the LLM and its application context, including PII, financial details, health records, confidential business data, security credentials, and legal documents.",
+        "LLM03:2025": "LLM supply chains are susceptible to vulnerabilities affecting the integrity of training data, models, and deployment platforms, including compromised third-party components, poisoned model weights, and outdated SDKs with known CVEs.",
+        "LLM04:2025": "Data and Model Poisoning occurs when pre-training, fine-tuning, or embedding data is manipulated to introduce vulnerabilities, backdoors, or biases that compromise model security, effectiveness, or ethical behavior.",
+        "LLM05:2025": "Improper Output Handling refers to insufficient validation, sanitization, and handling of LLM-generated outputs before passing them downstream, potentially enabling XSS, CSRF, SSRF, privilege escalation, or remote code execution.",
+        "LLM06:2025": "Excessive Agency occurs when an LLM-based system is granted excessive functionality, permissions, or autonomy, enabling damaging actions in response to unexpected, ambiguous, or manipulated outputs.",
+        "LLM07:2025": "System Prompt Leakage occurs when system prompts or embedded instructions containing sensitive information are exposed through LLM outputs, revealing confidential configurations, credentials, or operational details.",
+        "LLM08:2025": "Vector and Embedding Weaknesses present security risks in systems using retrieval-augmented generation (RAG) or embedding-based features, including poisoned vectors, cross-context contamination, and unauthorized data retrieval.",
+        "LLM09:2025": "Misinformation from LLMs poses a core vulnerability where models produce false, misleading, or dangerous content that appears authoritative, leading to security vulnerabilities, reputational damage, or harm when users over-rely on LLM output.",
+        "LLM10:2025": "Unbounded Consumption refers to LLM applications allowing excessive, uncontrolled inference leading to denial of service, financial losses, and model theft via API-based extraction, side-channel attacks, and functional model replication."
+      }
+    },
+    "owasp_agentic": {
+      "name": "OWASP Agentic",
+      "source": "OWASP Agentic AI Top 10",
+      "family": "ai",
+      "source_url": "https://genai.owasp.org/",
+      "version": "draft-2025",
+      "canonical_format": "TBD pending taxonomy stabilization",
+      "rewrite_rules": [],
+      "control_descriptions": {}
+    },
+    "mitre_atlas": {
+      "name": "MITRE ATLAS",
+      "source": "MITRE ATLAS v4",
+      "family": "ai",
+      "source_url": "https://atlas.mitre.org/matrices/ATLAS",
+      "version": "4",
+      "canonical_format": "AML.TNNNN",
+      "rewrite_rules": [
+        {"from": "AML.T0000", "to": ["AML.T0000"], "source": "MITRE ATLAS v4 matrix — technique 'Search Open Technical Databases'"},
+        {"from": "AML.T0001", "to": ["AML.T0001"], "source": "MITRE ATLAS v4 matrix — technique 'Search Open AI Vulnerability Analysis'"},
+        {"from": "AML.T0003", "to": ["AML.T0003"], "source": "MITRE ATLAS v4 matrix — technique 'Search Victim-Owned Websites'"},
+        {"from": "AML.T0004", "to": ["AML.T0004"], "source": "MITRE ATLAS v4 matrix — technique 'Search Application Repositories'"},
+        {"from": "AML.T0010", "to": ["AML.T0010"], "source": "MITRE ATLAS v4 matrix — technique 'AI Supply Chain Compromise'"},
+        {"from": "AML.T0011", "to": ["AML.T0011"], "source": "MITRE ATLAS v4 matrix — technique 'User Execution'"},
+        {"from": "AML.T0012", "to": ["AML.T0012"], "source": "MITRE ATLAS v4 matrix — technique 'Valid Accounts'"},
+        {"from": "AML.T0015", "to": ["AML.T0015"], "source": "MITRE ATLAS v4 matrix — technique 'Evade AI Model'"},
+        {"from": "AML.T0024", "to": ["AML.T0024"], "source": "MITRE ATLAS v4 matrix — technique 'Exfiltration via AI Inference API'"},
+        {"from": "AML.T0025", "to": ["AML.T0025"], "source": "MITRE ATLAS v4 matrix — technique 'Exfiltration via Cyber Means'"},
+        {"from": "AML.T0029", "to": ["AML.T0029"], "source": "MITRE ATLAS v4 matrix — technique 'Denial of AI Service'"},
+        {"from": "AML.T0031", "to": ["AML.T0031"], "source": "MITRE ATLAS v4 matrix — technique 'Erode AI Model Integrity'"},
+        {"from": "AML.T0035", "to": ["AML.T0035"], "source": "MITRE ATLAS v4 matrix — technique 'AI Artifact Collection'"},
+        {"from": "AML.T0051", "to": ["AML.T0051"], "source": "MITRE ATLAS v4 matrix — technique 'LLM Prompt Injection'"},
+        {"from": "AML.T0052", "to": ["AML.T0052"], "source": "MITRE ATLAS v4 matrix — technique 'Phishing'"},
+        {"from": "AML.T0057", "to": ["AML.T0057"], "source": "MITRE ATLAS v4 matrix — technique 'LLM Data Leakage'"}
+      ],
+      "control_descriptions": {
+        "AML.T0000": {"name": "Search for Victim's Publicly Available Research Materials", "description": "Adversaries search publicly available technical documentation and open databases to learn how and where AI is used within a victim organization."},
+        "AML.T0001": {"name": "Search for Publicly Available Adversarial Vulnerability Analysis", "description": "Adversaries research vulnerabilities of common AI models to identify attack methods, examining academic papers and locating existing exploit code."},
+        "AML.T0003": {"name": "Search Victim-Owned Websites", "description": "Adversaries scan victim-owned websites for information usable during targeting, including technical details about AI products and organizational structure."},
+        "AML.T0004": {"name": "Search Application Repositories", "description": "Adversaries search open application repositories such as app stores to find applications containing AI-enabled components for potential compromise."},
+        "AML.T0010": {"name": "AI Supply Chain Compromise", "description": "Adversaries compromise unique portions of the AI supply chain including hardware, data, software stack, and models to gain initial system access."},
+        "AML.T0011": {"name": "User Execution", "description": "Users inadvertently execute unsafe code introduced via supply chain, or are subjected to social engineering to execute malicious AI artifacts or packages."},
+        "AML.T0012": {"name": "Valid Accounts", "description": "Adversaries obtain and abuse credentials of existing accounts including usernames, passwords, and API keys to access AI resources with potential elevated privileges."},
+        "AML.T0015": {"name": "Evade AI Model", "description": "Adversaries create adversarial data that prevents an AI model from correctly identifying contents, or generate deepfakes to fool AI-based detection systems."},
+        "AML.T0024": {"name": "Exfiltration via AI Inference API", "description": "Adversaries exfiltrate private information via the AI inference API using membership inference, model inversion, and model extraction techniques."},
+        "AML.T0025": {"name": "Exfiltration via Cyber Means", "description": "Adversaries exfiltrate AI artifacts or other information relevant to their goals via traditional cyber means."},
+        "AML.T0029": {"name": "Denial of AI Service", "description": "Adversaries target AI systems with a flood of requests to degrade or shut down the service, exploiting significant AI compute requirements."},
+        "AML.T0031": {"name": "Erode AI Model Integrity", "description": "Adversaries degrade a target model's performance with adversarial data inputs to erode confidence in the system over time."},
+        "AML.T0035": {"name": "AI Artifact Collection", "description": "Adversaries collect AI artifacts for exfiltration or attack staging, including models, datasets, and telemetry data produced when interacting with a model."},
+        "AML.T0051": {"name": "LLM Prompt Injection", "description": "Adversaries craft malicious prompts as inputs to an LLM that cause it to act in unintended ways, overriding original instructions to follow adversary instructions."},
+        "AML.T0052": {"name": "Phishing", "description": "Adversaries send phishing messages leveraging generative AI including LLMs, visual deepfakes, and audio deepfakes to scale social engineering campaigns."},
+        "AML.T0057": {"name": "LLM Data Leakage", "description": "Adversaries may craft prompts that induce the LLM to leak sensitive information, including private user data or proprietary information."}
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "ai_signin_personal_tier_controls",
+      "when": { "check_id_eq": "ai_signin_personal_tier" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["GOVERN 3.2", "GOVERN 6.1"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.4", "NIST.AI.600-1:2.8", "NIST.AI.600-1:2.9", "NIST.AI.600-1:2.12"],
+        "eu_ai_act":       ["Article 9", "Article 26"],
+        "owasp_llm_top10": ["LLM02:2025"],
+        "mitre_atlas":     ["AML.T0057"]
+      }
+    },
+    {
+      "id": "ai_signin_corp_tier_controls",
+      "when": { "check_id_eq": "ai_signin_corp_tier" },
+      "add_frameworks": {
+        "nist_ai_rmf":   ["GOVERN 1.1", "MAP 1.1"],
+        "nist_ai_600_1": ["NIST.AI.600-1:2.12"],
+        "eu_ai_act":     ["Article 9"]
+      }
+    },
+    {
+      "id": "ai_signin_unknown_tier_controls",
+      "when": { "check_id_eq": "ai_signin_unknown_tier" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["MAP 1.1", "MAP 5.1"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.4", "NIST.AI.600-1:2.8", "NIST.AI.600-1:2.9", "NIST.AI.600-1:2.12"],
+        "eu_ai_act":       ["Article 9", "Article 26"],
+        "owasp_llm_top10": ["LLM02:2025"]
+      }
+    },
+    {
+      "id": "baseline_bedrock_content_filter",
+      "when": { "check_id_eq": "bedrock-content-filter" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["MANAGE 2.4", "MEASURE 2.6", "MEASURE 2.7"],
+        "iso_42001":   ["A.6.2.4"]
+      }
+    },
+    {
+      "id": "baseline_bedrock_vpc_endpoint",
+      "when": { "check_id_eq": "bedrock-vpc-endpoint" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["MANAGE 2.1", "MEASURE 2.7"],
+        "eu_ai_act":   ["Article 15"],
+        "iso_42001":   ["A.8.2"]
+      }
+    },
+    {
+      "id": "baseline_cloudtrail_ai_events",
+      "when": { "check_id_eq": "cloudtrail-ai-events" },
+      "add_frameworks": {
+        "iso_42001":       ["A.8.2"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.8", "NIST.AI.600-1:2.9"],
+        "owasp_llm_top10": ["LLM05:2025"]
+      }
+    },
+    {
+      "id": "baseline_s3_training_data_versioned",
+      "when": { "check_id_eq": "s3-training-data-versioned" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["MANAGE 4.1", "MEASURE 2.6"],
+        "eu_ai_act":   ["Article 10"]
+      }
+    },
+    {
+      "id": "baseline_sagemaker_notebook_root_access",
+      "when": { "check_id_eq": "sagemaker-notebook-root-access" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["GOVERN 6.1", "MANAGE 2.1", "MANAGE 2.2"],
+        "eu_ai_act":       ["Article 9", "Article 15"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.12"],
+        "owasp_llm_top10": ["LLM06:2025"],
+        "mitre_atlas":     ["AML.T0012"]
+      }
+    },
+    {
+      "id": "baseline_sagemaker_training_vpc",
+      "when": { "check_id_eq": "sagemaker-training-vpc" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["MANAGE 2.1", "MEASURE 2.7"],
+        "eu_ai_act":       ["Article 15"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.12"],
+        "owasp_llm_top10": ["LLM03:2025"],
+        "mitre_atlas":     ["AML.T0024", "AML.T0025"]
+      }
+    },
+    {
+      "id": "baseline_sagemaker_model_approval",
+      "when": { "check_id_eq": "sagemaker-model-approval" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["GOVERN 6.1", "MANAGE 1.1", "MEASURE 2.5"],
+        "eu_ai_act":       ["Article 9"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.9", "NIST.AI.600-1:2.12"],
+        "owasp_llm_top10": ["LLM03:2025"]
+      }
+    },
+    {
+      "id": "baseline_sagemaker_endpoint_encryption",
+      "when": { "check_id_eq": "sagemaker-endpoint-encryption" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["MANAGE 2.1", "MEASURE 2.7"],
+        "eu_ai_act":       ["Article 15"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.12"],
+        "owasp_llm_top10": ["LLM02:2025"]
+      }
+    },
+    {
+      "id": "baseline_sagemaker_data_capture",
+      "when": { "check_id_eq": "sagemaker-data-capture" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["MANAGE 4.1", "MEASURE 2.4", "MEASURE 2.7"],
+        "eu_ai_act":       ["Article 12", "Article 15"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.8", "NIST.AI.600-1:2.9"],
+        "owasp_llm_top10": ["LLM05:2025"]
+      }
+    },
+    {
+      "id": "baseline_sagemaker_model_registry_access",
+      "when": { "check_id_eq": "sagemaker-model-registry-access" },
+      "add_frameworks": {
+        "nist_ai_rmf":     ["GOVERN 6.1", "MANAGE 2.1", "MANAGE 2.2"],
+        "eu_ai_act":       ["Article 9", "Article 15"],
+        "nist_ai_600_1":   ["NIST.AI.600-1:2.9", "NIST.AI.600-1:2.12"],
+        "owasp_llm_top10": ["LLM06:2025"],
+        "mitre_atlas":     ["AML.T0012", "AML.T0035"]
+      }
+    },
+    {
+      "id": "gcp_vertex_endpoint_exposed_controls",
+      "when": { "check_id_eq": "gcp_vertex_endpoint_exposed" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["GOVERN 1.5"],
+        "eu_ai_act":   ["Article 15"],
+        "iso_42001":   ["8.2"]
+      }
+    },
+    {
+      "id": "gcp_vertex_iam_change_controls",
+      "when": { "check_id_eq": "gcp_vertex_iam_change" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["GOVERN 3.2"],
+        "eu_ai_act":   ["Article 26"],
+        "iso_42001":   ["5.3"]
+      }
+    },
+    {
+      "id": "gcp_vertex_data_export_controls",
+      "when": { "check_id_eq": "gcp_vertex_data_export" },
+      "add_frameworks": {
+        "eu_ai_act": ["Article 10"],
+        "iso_42001": ["8.2"]
+      }
+    },
+    {
+      "id": "gcp_vertex_model_deployed_controls",
+      "when": { "check_id_eq": "gcp_vertex_model_deployed" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["MAP 1.1"],
+        "iso_42001":   ["6.1"]
+      }
+    },
+    {
+      "id": "gcp_vertex_model_deleted_controls",
+      "when": { "check_id_eq": "gcp_vertex_model_deleted" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["MANAGE 4.1"]
+      }
+    },
+    {
+      "id": "workspace_gemini_dlp_changed_controls",
+      "when": { "check_id_eq": "workspace_gemini_dlp_changed" },
+      "add_frameworks": {
+        "eu_ai_act":   ["Article 10"],
+        "nist_ai_rmf": ["MANAGE 2.4"]
+      }
+    },
+    {
+      "id": "workspace_gemini_data_sharing_changed_controls",
+      "when": { "check_id_eq": "workspace_gemini_data_sharing_changed" },
+      "add_frameworks": {
+        "eu_ai_act": ["Article 12"]
+      }
+    },
+    {
+      "id": "workspace_gemini_extension_authorized_controls",
+      "when": { "check_id_eq": "workspace_gemini_extension_authorized" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["GOVERN 6.1"]
+      }
+    },
+    {
+      "id": "workspace_gemini_admin_enabled_controls",
+      "when": { "check_id_eq": "workspace_gemini_admin_enabled" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["GOVERN 3.2"],
+        "iso_42001":   ["5.3"]
+      }
+    },
+    {
+      "id": "workspace_gemini_admin_disabled_controls",
+      "when": { "check_id_eq": "workspace_gemini_admin_disabled" },
+      "add_frameworks": {
+        "nist_ai_rmf": ["GOVERN 3.2"],
+        "iso_42001":   ["5.3"]
+      }
+    },
+    {
+      "id": "workspace_gemini_prompt_blocked_controls",
+      "when": { "check_id_eq": "workspace_gemini_prompt_blocked" },
+      "add_frameworks": {
+        "eu_ai_act":   ["Article 15"],
+        "nist_ai_rmf": ["MEASURE 2.4"]
+      }
+    }
+  ]
+}

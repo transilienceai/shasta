@@ -1,0 +1,49 @@
+/* Marketing-only design tokens. Scoped under .landing to avoid
+   bleeding into the in-app Quiet-Paper palette. */
+.landing {
+  --landing-bg-start: #F3EEFF;
+  --landing-bg-end:   #FFFFFF;
+  --landing-fg:       #1F1240;
+  --landing-muted:    #6B5B8E;
+  --landing-purple-500: #7B5BFF;
+  --landing-purple-600: #6C49F5;
+  --landing-persimmon: #D85F3B;
+  --landing-strike:   #A89B89;
+  --landing-blue-ink: #3B82F6;
+
+  background:
+    radial-gradient(ellipse at top, var(--landing-bg-start) 0%, var(--landing-bg-end) 70%);
+  color: var(--landing-fg);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.landing-display {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+@media (max-width: 768px) {
+  .landing-display {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+.landing-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+.landing-pill {
+  background: linear-gradient(135deg, var(--landing-purple-500), var(--landing-purple-600));
+  color: white;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
