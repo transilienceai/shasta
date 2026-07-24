@@ -14,6 +14,8 @@ import { useChartColors } from "../theme/useChartColors";
 import { PostureHero } from "../components/posture/PostureHero";
 import { StatDelta } from "../components/posture/StatDelta";
 import { deriveCriticalDelta } from "../lib/posture";
+import { SnowflakeSection } from "../snowflake/SnowflakeSection";
+import { useSnowflake } from "../lib/useSnowflake";
 
 const SEVERITY_COLORS: Record<string, string> = {
   critical: "var(--sev-critical)",
@@ -24,11 +26,14 @@ const SEVERITY_COLORS: Record<string, string> = {
 };
 
 const CLOUD_COLORS: Record<string, string> = {
-  aws:   "#f97316",
-  azure: "#0078d4",
-  gcp:   "#4285f4",
-  entra: "#737e8c",
+  aws:       "#f97316",
+  azure:     "#0078d4",
+  gcp:       "#4285f4",
+  entra:     "#737e8c",
+  snowflake: "#29B5E8",
 };
+
+const SNOW = "#29B5E8";
 
 const FRAMEWORK_LABEL: Record<string, string> = {
   soc2:      "SOC 2",
@@ -55,6 +60,8 @@ export function Dashboard() {
   const [openAlert,  setOpenAlert]  = useState<AlertEvent | null>(null);
   const [latestScan, setLatestScan] = useState<LatestScan | null>(null);
   const [trendsData, setTrendsData] = useState<TrendsResponse | null>(null);
+  const sf = useSnowflake();               // Snowflake folded into the same widgets
+  const [sfOpen, setSfOpen] = useState(false);
 
   useEffect(() => {
     api.listConnections().then((r) => {
@@ -78,19 +85,33 @@ export function Dashboard() {
       .catch(() => setTrendsData({ scans: [], open_by_severity: [], framework_pass_rate: {}, flow: [], posture: [] }));
   }, [scanId]);
 
+  const sfr = sf.rollup;
+
+  // Connected-cloud count includes a connected Snowflake account.
   const activeConns = conns?.filter((c) => c.status === "active").length;
+  const connectedClouds =
+    conns === null && !sf.loaded ? null : (activeConns ?? 0) + (sfr.connected ? 1 : 0);
 
-  const severitySlices = summary
-    ? Object.entries(summary.by_severity)
-        .filter(([, n]) => n > 0)
-        .map(([sev, n]) => ({ name: sev, value: n }))
-    : [];
+  // Finding status tiles — cloud findings + Snowflake findings.
+  const anyData = summary !== null || sfr.connected;
+  const failCount    = (summary?.by_status.fail    ?? 0) + sfr.byStatus.fail;
+  const partialCount = (summary?.by_status.partial ?? 0) + sfr.byStatus.partial;
+  const passCount    = (summary?.by_status.pass    ?? 0) + sfr.byStatus.pass;
 
-  const cloudBars = summary
-    ? Object.entries(summary.by_cloud)
-        .filter(([, n]) => n > 0)
-        .map(([cloud, n]) => ({ name: cloud.toUpperCase(), key: cloud, value: n }))
-    : [];
+  // Risk distribution — merge Snowflake severities into the cloud severities.
+  const mergedSeverity: Record<string, number> = { ...(summary?.by_severity ?? {}) };
+  for (const [sev, n] of Object.entries(sfr.bySeverity)) mergedSeverity[sev] = (mergedSeverity[sev] ?? 0) + n;
+  const severitySlices = Object.entries(mergedSeverity)
+    .filter(([, n]) => n > 0)
+    .map(([sev, n]) => ({ name: sev, value: n }));
+
+  // By-source bars — Snowflake is one more source alongside the clouds.
+  const cloudBars = [
+    ...(summary
+      ? Object.entries(summary.by_cloud).filter(([, n]) => n > 0).map(([cloud, n]) => ({ name: cloud.toUpperCase(), key: cloud, value: n }))
+      : []),
+    ...(sfr.findingsTotal > 0 ? [{ name: "SNOWFLAKE", key: "snowflake", value: sfr.findingsTotal }] : []),
+  ];
 
   return (
     <div className="max-w-6xl">
@@ -120,10 +141,10 @@ export function Dashboard() {
 
       {/* Headline stats — full finding picture: fail / partial / pass */}
       <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4">
-        <StatTile label="Connected clouds" value={activeConns ?? "—"} onClick={() => nav("/connect")} />
-        <StatTile label="Fail"    value={summary?.by_status.fail    ?? "—"} tone="red"   onClick={() => nav("/findings?status=fail")} />
-        <StatTile label="Partial" value={summary?.by_status.partial ?? "—"} tone="amber" onClick={() => nav("/findings?status=partial")} />
-        <StatTile label="Pass"    value={summary?.by_status.pass    ?? "—"} tone="green" onClick={() => nav("/findings?status=pass")} />
+        <StatTile label="Connected clouds" value={connectedClouds ?? "—"} onClick={() => nav("/connect")} />
+        <StatTile label="Fail"    value={anyData ? failCount    : "—"} tone="red"   onClick={() => nav("/findings?status=fail")} />
+        <StatTile label="Partial" value={anyData ? partialCount : "—"} tone="amber" onClick={() => nav("/findings?status=partial")} />
+        <StatTile label="Pass"    value={anyData ? passCount    : "—"} tone="green" onClick={() => nav("/findings?status=pass")} />
         <StatTile label="Critical alerts"  value={critical ?? "—"} tone="red" delta={<StatDelta value={deriveCriticalDelta(trendsData)} goodWhen="down" />} />
       </div>
 
@@ -132,10 +153,10 @@ export function Dashboard() {
         <Trends data={trendsData} />
       </div>
 
-      {/* Risk distribution + by cloud */}
-      {summary && summary.total > 0 && (
+      {/* Risk distribution + by source (clouds + Snowflake) */}
+      {severitySlices.length > 0 && (
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <ChartCard title="Risk distribution" subtitle={`${summary.total} open findings`}>
+          <ChartCard title="Risk distribution" subtitle={`${(summary?.total ?? 0) + sfr.findingsTotal} open findings`}>
             <ResponsiveContainer width="100%" height={220}>
               <PieChart>
                 <Pie
@@ -161,7 +182,7 @@ export function Dashboard() {
             <Legend items={severitySlices.map((s) => ({ label: s.name, color: SEVERITY_COLORS[s.name], value: s.value }))} />
           </ChartCard>
 
-          <ChartCard title="By cloud" subtitle="Open findings per connected cloud">
+          <ChartCard title="By source" subtitle="Open findings per connected source">
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={cloudBars} margin={{ top: 8, right: 8, left: -16, bottom: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={chart.grid} />
@@ -247,21 +268,27 @@ export function Dashboard() {
         )}
       </div>
 
-      {/* Cloud connections */}
+      {/* Connections — clouds + Snowflake in one combined list. Snowflake
+          expands inline to its full posture panels; there is no separate block. */}
       <div className="mt-10 p-6 rounded-2xl border border-slate-200 bg-surface">
-        <h2 className="font-semibold text-lg">Your cloud connections</h2>
-        {conns === null ? (
+        <h2 className="font-semibold text-lg">Your connections</h2>
+        {conns === null && !sf.loaded ? (
           <p className="text-slate-500 mt-3 text-sm">Loading…</p>
-        ) : conns.length === 0 ? (
+        ) : (conns?.length ?? 0) === 0 && !sfr.connected ? (
           <div className="mt-4">
             <p className="text-slate-600">Nothing connected yet.</p>
-            <Link to="/connect" className="inline-block mt-3 text-blue-600 hover:underline">
-              Connect your first cloud →
-            </Link>
+            <div className="mt-3 flex flex-wrap items-center gap-4">
+              <Link to="/connect" className="text-blue-600 hover:underline">Connect your first cloud →</Link>
+              {sf.loaded && (
+                <button type="button" onClick={() => setSfOpen(true)} className="text-blue-600 hover:underline">
+                  Connect Snowflake →
+                </button>
+              )}
+            </div>
           </div>
         ) : (
           <ul className="mt-4 divide-y divide-slate-100">
-            {conns.map((c) => (
+            {(conns ?? []).map((c) => (
               <li key={c.conn_id} className="py-3 flex items-center justify-between text-sm">
                 <div>
                   <div className="font-medium">{c.display_name}</div>
@@ -294,7 +321,41 @@ export function Dashboard() {
                 </div>
               </li>
             ))}
+
+            {/* Snowflake as a first-class connection, expandable to its detail. */}
+            {sfr.connected && (
+              <li className="py-3">
+                <button
+                  type="button"
+                  onClick={() => setSfOpen((o) => !o)}
+                  className="w-full flex items-center justify-between text-sm text-left group"
+                >
+                  <div>
+                    <div className="font-medium flex items-center gap-2">
+                      <span className="grid h-5 w-5 place-items-center rounded text-[9px] font-bold text-white" style={{ background: SNOW }}>sf</span>
+                      {sfr.accountLabel}
+                    </div>
+                    <div className="text-slate-500 text-xs">
+                      SNOWFLAKE · {sfr.findingsTotal} findings · read-only SQL API
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Badge tone="pass">connected</Badge>
+                    <span className="text-xs text-slate-400 group-hover:text-slate-600">
+                      {sfOpen ? "Hide details ▾" : "Details ▸"}
+                    </span>
+                  </div>
+                </button>
+              </li>
+            )}
           </ul>
+        )}
+
+        {/* Inline drill-down — the full Snowflake posture panels, on demand. */}
+        {sfOpen && (
+          <div className="mt-6 pt-6 border-t border-slate-100">
+            <SnowflakeSection embedded />
+          </div>
         )}
       </div>
     </div>

@@ -6,6 +6,32 @@ import { ScanPicker } from "../scan/ScanPicker";
 import { mostRecentCompletedScan, relativeTime } from "../scan/scanLabels";
 import { Badge } from "../components/ui/Badge";
 import { FrameworkTags } from "./FrameworkTags";
+import { useSnowflake } from "../lib/useSnowflake";
+import type { SnowflakePayload } from "../lib/snowflakeApi";
+
+// Snowflake findings come from the integration service, not shasta's findings
+// backend — map them into the shared Finding shape (tagged snowflake: so
+// cloudOf classifies them) so they list alongside cloud findings.
+function snowflakeAsFindings(p: SnowflakePayload | null): Finding[] {
+  if (!p || p.connection.status !== "connected") return [];
+  return p.findings.map((f) => ({
+    finding_id:    f.id,
+    check_id:      f.id,
+    title:         f.title,
+    check_title:   f.title,
+    description:   f.description,
+    severity:      (f.severity === "informational" ? "info" : f.severity) as Finding["severity"],
+    status:        (f.status === "warning" ? "partial" : f.status) as Finding["status"],
+    resource_arn:  `snowflake:${f.resourceId}`,
+    resource_type: f.resourceType,
+    region:        null,
+    domain:        f.domain,
+    frameworks:    {},
+    remediation:   f.remediation ?? null,
+    first_seen:    p.now,
+    last_seen:     p.now,
+  }));
+}
 
 // ---------------------------------------------------------------------------
 // Findings page — every finding (fail / partial / pass), rolled up by check
@@ -16,11 +42,12 @@ type GroupDim = "status" | "category" | "cloud" | "framework";
 type Status   = "fail" | "partial" | "pass" | "closed";
 
 const CLOUD_FILTERS: { key: string | undefined; label: string }[] = [
-  { key: undefined, label: "All clouds" },
-  { key: "aws",     label: "AWS" },
-  { key: "azure",   label: "Azure" },
-  { key: "entra",   label: "Entra" },
-  { key: "gcp",     label: "GCP" },
+  { key: undefined,   label: "All sources" },
+  { key: "aws",       label: "AWS" },
+  { key: "azure",     label: "Azure" },
+  { key: "entra",     label: "Entra" },
+  { key: "gcp",       label: "GCP" },
+  { key: "snowflake", label: "Snowflake" },
 ];
 
 const GROUP_DIMS: { key: GroupDim; label: string }[] = [
@@ -69,6 +96,7 @@ interface CheckGroup {
  *  (e.g. Entra sign-in events which set resource_arn=''). */
 function cloudOf(f: Finding): string {
   const arn = f.resource_arn ?? "";
+  if (arn.startsWith("snowflake:")) return "Snowflake";
   if (arn.startsWith("arn:aws:")) return "AWS";
   if (/azure|microsoft\./i.test(arn)) return "Azure";
   if (/googleapis|cloudresourcemanager/i.test(arn)) return "GCP";
@@ -168,6 +196,7 @@ export function TopRisks() {
   const [search,     setSearch]     = useState(initialQ);
   const [findings,   setFindings]   = useState<Finding[] | null>(null);
   const [latestScan, setLatestScan] = useState<LatestScan | null>(null);
+  const sf = useSnowflake();   // fold Snowflake findings into the same list
 
   // Debounce search → URL.
   useEffect(() => {
@@ -208,7 +237,11 @@ export function TopRisks() {
 
   const sections = useMemo(() => {
     if (!findings) return null;
-    let rows = findings;
+    // Merge Snowflake findings with the cloud findings from the backend. The
+    // backend already applied the status filter server-side; Snowflake findings
+    // are client-side, so filter them by the same requested statuses here.
+    const wanted = new Set((status ?? "fail,partial,pass").split(","));
+    let rows = [...findings, ...snowflakeAsFindings(sf.payload).filter((f) => wanted.has(f.status))];
     if (severity)  rows = rows.filter((f) => f.severity === severity);
     if (cloud)     rows = rows.filter((f) => cloudOf(f).toLowerCase() === cloud.toLowerCase());
     if (framework) rows = rows.filter((f) => (f.frameworks?.[framework]?.length ?? 0) > 0);
@@ -219,7 +252,7 @@ export function TopRisks() {
         (f.description ?? "").toLowerCase().includes(q));
     }
     return sectionize(rollUp(rows), dim);
-  }, [findings, severity, cloud, framework, q, dim]);
+  }, [findings, sf.payload, severity, cloud, framework, status, q, dim]);
 
   function setDim(next: GroupDim) {
     const p = new URLSearchParams(params);
