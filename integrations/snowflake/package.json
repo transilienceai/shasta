@@ -1,0 +1,25 @@
+{
+  "name": "@shasta/snowflake-integration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-contained Snowflake integration service — key-pair (JWT) connect, read-only SQL API sync, findings + AI-agent analysis. Serves the Snowflake panels on the shasta dashboard.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^20",
+    "tsx": "^4.19.2",
+    "typescript": "^5"
+  }
+}

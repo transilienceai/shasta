@@ -14,6 +14,7 @@ import { useChartColors } from "../theme/useChartColors";
 import { PostureHero } from "../components/posture/PostureHero";
 import { StatDelta } from "../components/posture/StatDelta";
 import { deriveCriticalDelta } from "../lib/posture";
+import { SnowflakeSection } from "../snowflake/SnowflakeSection";
 
 const SEVERITY_COLORS: Record<string, string> = {
   critical: "var(--sev-critical)",
@@ -297,6 +298,10 @@ export function Dashboard() {
           </ul>
         )}
       </div>
+
+      {/* Snowflake posture — same common dashboard, mounted only when the
+          integration service has (or can take) a connection. */}
+      <SnowflakeSection />
     </div>
   );
 }
