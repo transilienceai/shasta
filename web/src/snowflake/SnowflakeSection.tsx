@@ -44,7 +44,7 @@ const SNOW = "#29B5E8";
 // Wrapper — resolves tenant, loads payload, switches between connect / loaded.
 // ---------------------------------------------------------------------------
 
-export function SnowflakeSection() {
+export function SnowflakeSection({ embedded = false }: { embedded?: boolean } = {}) {
   const [orgId, setOrgId] = useState<string | undefined>(undefined);
   const [data, setData] = useState<SnowflakePayload | null>(null);
   const [state, setState] = useState<"loading" | "disconnected" | "error" | "ready">("loading");
@@ -119,7 +119,7 @@ export function SnowflakeSection() {
 
   if (state === "loading") {
     return (
-      <SectionShell>
+      <SectionShell embedded={embedded}>
         <div className="rounded-2xl border border-slate-200 bg-surface p-6 text-sm text-slate-500">Loading Snowflake…</div>
       </SectionShell>
     );
@@ -127,7 +127,7 @@ export function SnowflakeSection() {
 
   if (state === "disconnected") {
     return (
-      <SectionShell>
+      <SectionShell embedded={embedded}>
         <ConnectCard onConnect={() => setConnectOpen(true)} />
         {connectOpen && (
           <SnowflakeConnectModal
@@ -147,7 +147,7 @@ export function SnowflakeSection() {
 
   if (state === "error" || !data) {
     return (
-      <SectionShell>
+      <SectionShell embedded={embedded}>
         <div className="rounded-2xl border p-5 text-sm" style={{ borderColor: "color-mix(in srgb, var(--sev-critical) 30%, transparent)", color: "var(--sev-critical)", background: "color-mix(in srgb, var(--sev-critical) 8%, transparent)" }}>
           {errorMsg ?? "Could not load Snowflake."}{" "}
           <button className="underline" onClick={() => { setState("loading"); void load(orgId); }}>Retry</button>
@@ -157,13 +157,16 @@ export function SnowflakeSection() {
   }
 
   return (
-    <SectionShell>
+    <SectionShell embedded={embedded}>
       <Loaded data={data} sync={sync} syncing={syncing} note={note} disconnect={disconnect} />
     </SectionShell>
   );
 }
 
-function SectionShell({ children }: { children: React.ReactNode }) {
+function SectionShell({ embedded, children }: { embedded?: boolean; children: React.ReactNode }) {
+  // Embedded: rendered as the drill-down under a dashboard connection row, which
+  // already labels it — so drop the heading and top margin.
+  if (embedded) return <div>{children}</div>;
   return (
     <section className="mt-10">
       <div className="flex items-center gap-2.5 mb-4">

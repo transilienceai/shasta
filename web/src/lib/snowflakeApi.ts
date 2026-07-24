@@ -22,6 +22,7 @@ export interface SnowflakeFinding {
   title: string;
   description: string;
   severity: "critical" | "high" | "medium" | "low" | "informational";
+  status: "pass" | "fail" | "warning" | "not_applicable";
   domain: string;
   resourceType: string;
   resourceId: string;
